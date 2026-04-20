@@ -1,0 +1,39 @@
+package com.example.dialerapp;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView numberDisplay;
+    String number = "";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        numberDisplay = findViewById(R.id.numberDisplay);
+
+        int[] btnIds = {
+                R.id.btn1,R.id.btn2,R.id.btn3,
+                R.id.btn4,R.id.btn5,R.id.btn6,
+                R.id.btn7,R.id.btn8,R.id.btn9,
+                R.id.btnStar,R.id.btn0,R.id.btnHash
+        };
+
+        for(int id : btnIds){
+            Button b = findViewById(id);
+            b.setOnClickListener(v -> {
+                number += b.getText().toString();
+                numberDisplay.setText(number);
+            });
+        }
+
+        findViewById(R.id.btnCall).setOnClickListener(v -> {
+            numberDisplay.setText("Calling " + number);
+        });
+    }
+}
